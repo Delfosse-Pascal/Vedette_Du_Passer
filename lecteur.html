@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="clair" data-police="0" data-lecteur="1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecteur – Vedette Du Passer</title>
+<script>(function(d){try{var t=localStorage.getItem("vdp-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"sombre":"clair");d.setAttribute("data-theme",t);d.setAttribute("data-police",localStorage.getItem("vdp-police")||"0")}catch(e){d.setAttribute("data-theme","clair")}})(document.documentElement)</script>
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.png" type="image/png">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/vedette-ani.js" defer></script>
+<script src="assets/site.js" defer></script>
+</head>
+<body class="p-lecteur">
+<main class="lecteur">
+  <h1>&#9835; Lecteur</h1>
+  <p class="lec-titre" id="titre">Choisissez un morceau</p>
+  <audio id="audio" controls preload="none"></audio>
+  <div class="lec-btns">
+    <button type="button" id="prec" title="Précédent">&#9198;</button>
+    <button type="button" id="lire" title="Lecture / pause">&#9654;</button>
+    <button type="button" id="suiv" title="Suivant">&#9197;</button>
+    <button type="button" id="alea" aria-pressed="false" title="Aléatoire">&#8644;</button>
+    <button type="button" id="theme" data-action="theme" title="Choisir un thème">&#9680;</button>
+  </div>
+  <p class="lec-aide">Laissez cette fenêtre ouverte : la musique continue pendant que vous naviguez sur le site.</p>
+  <ol id="liste" class="lec-liste"></ol>
+</main>
+<script>
+(function(){
+  var P = [{"t": "1 Vedette Du Passer", "s": "musique/1_Vedette_Du_Passer.mp3", "d": "4:33"}, {"t": "2 Vedette Du Passer", "s": "musique/2_Vedette_Du_Passer.mp3", "d": "4:25"}, {"t": "3 Vedette Du Passer", "s": "musique/3_Vedette_Du_Passer.mp3", "d": "4:00"}, {"t": "4 Vedette Du Passer", "s": "musique/4_Vedette_Du_Passer.mp3", "d": "3:52"}, {"t": "5 Vedette Du Passer", "s": "musique/5_Vedette_Du_Passer.mp3", "d": "4:47"}, {"t": "6 Vedette Du Passer", "s": "musique/6_Vedette_Du_Passer.mp3", "d": "3:13"}, {"t": "7 Vedette Du Passer", "s": "musique/7_Vedette_Du_Passer.mp3", "d": "3:52"}, {"t": "8 Vedette Du Passer", "s": "musique/8_Vedette_Du_Passer.mp3", "d": "3:47"}, {"t": "9 Vedette Du Passer", "s": "musique/9_Vedette_Du_Passer.mp3", "d": "4:09"}, {"t": "10 Vedette Du Passer", "s": "musique/10_Vedette_Du_Passer.mp3", "d": "4:22"}, {"t": "11 Vedette Du Passer", "s": "musique/11_Vedette_Du_Passer.mp3", "d": "3:36"}, {"t": "12 Vedette Du Passer", "s": "musique/12_Vedette_Du_Passer.mp3", "d": "3:57"}, {"t": "13 Vedette Du Passer", "s": "musique/13_Vedette_Du_Passer.mp3", "d": "3:47"}, {"t": "14 Vedette Du Passer", "s": "musique/14_Vedette_Du_Passer.mp3", "d": "3:51"}, {"t": "15 Vedette Du Passer", "s": "musique/15_Vedette_Du_Passer.mp3", "d": "4:03"}, {"t": "16 Vedette Du Passer", "s": "musique/16_Vedette_Du_Passer.mp3", "d": "4:32"}, {"t": "17 Vedette Du Passer", "s": "musique/17_Vedette_Du_Passer.mp3", "d": "3:56"}, {"t": "18 Vedette Du Passer", "s": "musique/18_Vedette_Du_Passer.mp3", "d": "4:10"}, {"t": "19 Vedette Du Passer", "s": "musique/19_Vedette_Du_Passer.mp3", "d": "4:13"}, {"t": "20 Vedette Du Passer", "s": "musique/20_Vedette_Du_Passer.mp3", "d": "4:02"}, {"t": "21 Vedette Du Passer", "s": "musique/21_Vedette_Du_Passer.mp3", "d": "3:54"}, {"t": "22 Vedette Du Passer", "s": "musique/22_Vedette_Du_Passer.mp3", "d": "4:03"}, {"t": "23 Vedette Du Passer", "s": "musique/23_Vedette_Du_Passer.mp3", "d": "3:34"}, {"t": "24 Vedette Du Passer", "s": "musique/24_Vedette_Du_Passer.mp3", "d": "4:48"}, {"t": "25 Vedette Du Passer", "s": "musique/25_Vedette_Du_Passer.mp3", "d": "4:13"}, {"t": "26 Vedette Du Passer", "s": "musique/26_Vedette_Du_Passer.mp3", "d": "4:13"}, {"t": "27 Vedette Du Passer", "s": "musique/27_Vedette_Du_Passer.mp3", "d": "5:18"}, {"t": "28 Vedette Du Passer", "s": "musique/28_Vedette_Du_Passer.mp3", "d": "1:00"}, {"t": "29 Vedette Du Passer", "s": "musique/29_Vedette_Du_Passer.mp3", "d": "3:56"}, {"t": "30 Vedette Du Passer", "s": "musique/30_Vedette_Du_Passer.mp3", "d": "4:00"}, {"t": "31 Vedette Du Passer", "s": "musique/31_Vedette_Du_Passer.mp3", "d": "4:48"}, {"t": "32 Vedette Du Passer", "s": "musique/32_Vedette_Du_Passer.mp3", "d": "5:04"}, {"t": "33 Vedette Du Passer", "s": "musique/33_Vedette_Du_Passer.mp3", "d": "4:40"}, {"t": "34 Vedette Du Passer", "s": "musique/34_Vedette_Du_Passer.mp3", "d": "4:23"}, {"t": "35 Vedette Du Passer", "s": "musique/35_Vedette_Du_Passer.mp3", "d": "4:03"}, {"t": "36 Vedette Du Passer", "s": "musique/36_Vedette_Du_Passer.mp3", "d": "5:12"}, {"t": "37 Vedette Du Passer", "s": "musique/37_Vedette_Du_Passer.mp3", "d": "4:23"}, {"t": "38 Vedette Du Passer", "s": "musique/38_Vedette_Du_Passer.mp3", "d": "4:44"}, {"t": "39 Vedette Du Passer", "s": "musique/39_Vedette_Du_Passer.mp3", "d": "4:10"}, {"t": "40 Vedette Du Passer", "s": "musique/40_Vedette_Du_Passer.mp3", "d": "3:50"}, {"t": "41 Vedette Du Passer", "s": "musique/41_Vedette_Du_Passer.mp3", "d": "4:04"}, {"t": "42 Vedette Du Passer", "s": "musique/42_Vedette_Du_Passer.mp3", "d": "4:58"}, {"t": "43 Vedette Du Passer", "s": "musique/43_Vedette_Du_Passer.mp3", "d": "46:18"}, {"t": "44 Vedette Du Passer", "s": "musique/44_Vedette_Du_Passer.mp3", "d": "4:16"}, {"t": "45 Vedette Du Passer", "s": "musique/45_Vedette_Du_Passer.mp3", "d": "4:25"}, {"t": "46 Vedette Du Passer", "s": "musique/46_Vedette_Du_Passer.mp3", "d": "4:07"}, {"t": "47 Vedette Du Passer", "s": "musique/47_Vedette_Du_Passer.mp3", "d": "4:42"}, {"t": "48 Vedette Du Passer", "s": "musique/48_Vedette_Du_Passer.mp3", "d": "5:01"}, {"t": "49 Vedette Du Passer", "s": "musique/49_Vedette_Du_Passer.mp3", "d": "4:35"}, {"t": "50 Vedette Du Passer", "s": "musique/50_Vedette_Du_Passer.mp3", "d": "5:23"}, {"t": "51 Vedette Du Passer", "s": "musique/51_Vedette_Du_Passer.mp3", "d": "4:10"}, {"t": "52 Vedette Du Passer", "s": "musique/52_Vedette_Du_Passer.mp3", "d": "4:44"}, {"t": "53 Vedette Du Passer", "s": "musique/53_Vedette_Du_Passer.mp3", "d": "4:44"}, {"t": "54 Vedette Du Passer", "s": "musique/54_Vedette_Du_Passer.mp3", "d": "4:30"}, {"t": "55 Vedette Du Passer", "s": "musique/55_Vedette_Du_Passer.mp3", "d": "4:07"}, {"t": "56 Vedette Du Passer", "s": "musique/56_Vedette_Du_Passer.mp3", "d": "3:59"}, {"t": "57 Vedette Du Passer", "s": "musique/57_Vedette_Du_Passer.mp3", "d": "4:54"}, {"t": "58 Vedette Du Passer", "s": "musique/58_Vedette_Du_Passer.mp3", "d": "4:00"}, {"t": "59 Vedette Du Passer", "s": "musique/59_Vedette_Du_Passer.mp3", "d": "3:50"}, {"t": "60 Vedette Du Passer", "s": "musique/60_Vedette_Du_Passer.mp3", "d": "4:25"}, {"t": "61 Vedette Du Passer", "s": "musique/61_Vedette_Du_Passer.mp3", "d": "3:14"}, {"t": "62 Vedette Du Passer", "s": "musique/62_Vedette_Du_Passer.mp3", "d": "4:26"}, {"t": "63 Vedette Du Passer", "s": "musique/63_Vedette_Du_Passer.mp3", "d": "4:03"}, {"t": "64 Vedette Du Passer", "s": "musique/64_Vedette_Du_Passer.mp3", "d": "4:06"}, {"t": "65 Vedette Du Passer", "s": "musique/65_Vedette_Du_Passer.mp3", "d": "5:02"}, {"t": "66 Vedette Du Passer", "s": "musique/66_Vedette_Du_Passer.mp3", "d": "5:02"}, {"t": "67 Vedette Du Passer", "s": "musique/67_Vedette_Du_Passer.mp3", "d": "3:58"}, {"t": "68 Vedette Du Passer", "s": "musique/68_Vedette_Du_Passer.mp3", "d": "5:09"}, {"t": "69 Vedette Du Passer", "s": "musique/69_Vedette_Du_Passer.mp3", "d": "3:10"}, {"t": "70 Vedette Du Passer", "s": "musique/70_Vedette_Du_Passer.mp3", "d": "3:51"}, {"t": "71 Vedette Du Passer", "s": "musique/71_Vedette_Du_Passer.mp3", "d": "3:57"}, {"t": "72 Vedette Du Passer", "s": "musique/72_Vedette_Du_Passer.mp3", "d": "3:56"}], a = document.getElementById('audio'), liste = document.getElementById('liste');
+  var i = 0, alea = false;
+  function lsG(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function lsS(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  P.forEach(function(p, k){
+    var li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button'; b.textContent = p.t + (p.d ? '  ·  ' + p.d : '');
+    b.onclick = function(){ charger(k, true); };
+    li.appendChild(b); liste.appendChild(li);
+  });
+  function charger(k, jouer){
+    if (!P.length) return;
+    i = (k + P.length) % P.length;
+    a.src = P[i].s; document.getElementById('titre').textContent = P[i].t;
+    [].forEach.call(liste.children, function(li, n){ li.classList.toggle('actif', n === i); });
+    liste.children[i].scrollIntoView({block:'nearest'});
+    lsS('vdp-piste', i);
+    if (jouer) a.play().catch(function(){});
+  }
+  function suivant(){ charger(alea ? Math.floor(Math.random() * P.length) : i + 1, true); }
+  document.getElementById('prec').onclick = function(){ charger(i - 1, true); };
+  document.getElementById('suiv').onclick = suivant;
+  document.getElementById('lire').onclick = function(){ if (!a.src) charger(i, true); else if (a.paused) a.play(); else a.pause(); };
+  document.getElementById('alea').onclick = function(){ alea = !alea; this.setAttribute('aria-pressed', alea); };
+  a.addEventListener('ended', suivant);
+  a.addEventListener('play', function(){ document.getElementById('lire').innerHTML = '&#10074;&#10074;'; });
+  a.addEventListener('pause', function(){ document.getElementById('lire').innerHTML = '&#9654;'; });
+  // pas de lecture automatique : on se replace sur la dernière piste sans jouer
+  charger(parseInt(lsG('vdp-piste'), 10) || 0, false);
+  // signal de présence : les pages savent que le lecteur est déjà ouvert
+  setInterval(function(){ lsS('vdp-lecteur-ping', Date.now()); }, 1000);
+})();
+</script>
+</body>
+</html>
